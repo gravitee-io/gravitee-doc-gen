@@ -138,6 +138,8 @@ type Plugin struct {
 	ApiTypes   []ApiType
 	// GuardrailPhases are the phases the plugin can run in as a guardrail, empty when it is not one.
 	GuardrailPhases []FlowPhase
+	// DownloadPath is where the plugin is published on download.gravitee.io, read from its pom; empty when unknown.
+	DownloadPath string
 }
 
 func (p Plugin) String() string {
@@ -156,6 +158,7 @@ func PostProcessor(data any) (any, error) {
 		FlowPhases:      extractPhases(properties),
 		ApiTypes:        extractApiTypes(properties),
 		GuardrailPhases: extractGuardrailPhases(properties),
+		DownloadPath:    DownloadPath(PomFile),
 	}
 	return plugin, plugin.Validate()
 }

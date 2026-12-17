@@ -98,6 +98,16 @@ var _ = Describe("cloud object context methods", func() {
 			Expect(rule.Plugin.ApiTypes).To(ConsistOf(plugin.HttpLlmProxyApiType))
 		})
 
+		It("reads where a module is published from its own pom", func() {
+			rule, _ := modules.Find("rule")
+			Expect(rule.Plugin.DownloadPath).To(Equal("graviteeio-ee/apim/plugins/policies/gravitee-policy-guardrail-rule"))
+		})
+
+		It("knows no download path for a repository whose pom publishes nothing", func() {
+			p, _ := bootstrap.GetData("plugin").(plugin.Plugin)
+			Expect(p.DownloadPath).To(BeEmpty())
+		})
+
 		It("reads the guardrail phases of a module in declared order, once each, without unsupported ones", func() {
 			rule, _ := modules.Find("rule")
 			Expect(rule.Plugin.GuardrailPhases).To(Equal([]plugin.FlowPhase{plugin.ResponsePhase, plugin.RequestPhase}))
@@ -136,6 +146,11 @@ var _ = Describe("cloud object context methods", func() {
 			p, ok := bootstrap.GetData("plugin").(plugin.Plugin)
 			Expect(ok).To(BeTrue())
 			Expect(p.Repository).To(Equal("gravitee-policy-test-plugin"))
+		})
+
+		It("knows no download path without a pom", func() {
+			p, _ := bootstrap.GetData("plugin").(plugin.Plugin)
+			Expect(p.DownloadPath).To(BeEmpty())
 		})
 
 		It("runs in no Guardrail", func() {
