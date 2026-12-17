@@ -94,7 +94,9 @@ none. Besides `id`, `type` and `name`, templates get:
 - the phases a guardrail policy runs in, from the `guardrail` key (`.Plugin.GuardrailPhases`, in the
   declared order). A Guardrail is not an API type: it runs on the request or the response of the APIs that enable it;
 - the repository the plugin is built from, from the `repository` key, `gravitee-<type>-<id>` by default
-  (`.Plugin.Repository`).
+  (`.Plugin.Repository`);
+- where the release publishes the plugin on download.gravitee.io, `<publish-folder-path>/<artifactId>` read from
+  `pom.xml` (the module's own pom for a module), empty when the pom does not set both (`.Plugin.DownloadPath`).
 
 ### Repositories building several plugins
 

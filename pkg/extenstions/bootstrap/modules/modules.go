@@ -75,6 +75,8 @@ func PostProcessor(data any) (any, error) {
 		if err != nil {
 			return nil, fmt.Errorf("module at index %d: %w", i, err)
 		}
+		// the module is published from its own pom, not from the one of the repository
+		p.DownloadPath = plugin.DownloadPath(filepath.Join(m.Path, plugin.PomFile))
 		mf.Modules[i].Plugin = &p
 	}
 
